@@ -26,7 +26,7 @@
   ],
   "scripts": {
     "build": "tsc -p .",
-    "test": "npm run build && node --test test/"
+    "test": "npm run build && node --test test/plugin.test.mjs"
   },
   "peerDependencies": {
     "@elizaos/core": ">=1.0.0"

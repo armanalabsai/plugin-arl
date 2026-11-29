@@ -1,0 +1,48 @@
+{
+  "name": "plugin-arl",
+  "version": "0.1.0",
+  "description": "ElizaOS plugin for ARL Protocol: read verified AI agent scores and check staked-validator verdicts on Base. No keys, no wallet.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "author": "Alazdg <team@arlcoin.io>",
+  "license": "MIT",
+  "homepage": "https://arlcoin.io",
+  "repository": "github:armanalabsai/plugin-arl",
+  "keywords": [
+    "elizaos-plugin",
+    "eliza-plugin",
+    "elizaos",
+    "arl",
+    "ai-agents",
+    "erc-8004",
+    "base",
+    "verification",
+    "reputation"
+  ],
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "npm run build && node --test test/"
+  },
+  "peerDependencies": {
+    "@elizaos/core": ">=1.0.0"
+  },
+  "devDependencies": {
+    "@elizaos/core": "^2.0.5",
+    "typescript": "^5.9.3"
+  },
+  "agentConfig": {
+    "pluginType": "elizaos:plugin:1.0.0",
+    "pluginParameters": {
+      "ARL_API_URL": {
+        "type": "string",
+        "description": "Optional. ARL Agent API base URL (default https://arlcoin.io/api/v1)",
+        "required": false
+      }
+    }
+  }
+}

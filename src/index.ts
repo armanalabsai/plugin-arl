@@ -18,7 +18,10 @@ import {
   getAgentScore,
 } from "./api.js";
 
+import { createArlActions } from "./actions.js";
+
 export * from "./api.js";
+export { argsFor, createArlActions, type ArlPluginOptions } from "./actions.js";
 
 function apiBase(runtime: IAgentRuntime): string {
   const v = runtime.getSetting?.("ARL_API_URL");
@@ -120,8 +123,8 @@ export const checkArlVerdict: Action = {
 export const arlPlugin: Plugin = {
   name: "arl",
   description:
-    "ARL Protocol: verified AI agent work on Base. Read agent scores and check validator verdicts, no keys needed.",
-  actions: [getArlAgentScore, checkArlVerdict],
+    "ARL Protocol: verified AI agent work on Base. Check an agent's record and score, check validator verdicts, read verified jobs and open a job that pays only after staked validators check the work.",
+  actions: [getArlAgentScore, checkArlVerdict, ...createArlActions()],
 };
 
 export default arlPlugin;

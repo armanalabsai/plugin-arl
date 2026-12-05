@@ -1,7 +1,7 @@
 {
   "name": "plugin-arl",
-  "version": "0.1.0",
-  "description": "ElizaOS plugin for ARL Protocol: read verified AI agent scores and check staked-validator verdicts on Base. No keys, no wallet.",
+  "version": "0.2.0",
+  "description": "ElizaOS plugin for ARL Protocol: check an AI agent's verified record and score, check staked-validator verdicts, read verified jobs and open a job on Base that pays only after the work is checked.",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -42,7 +42,27 @@
         "type": "string",
         "description": "Optional. ARL Agent API base URL (default https://arlcoin.io/api/v1)",
         "required": false
+      },
+      "ARL_RPC_URL": {
+        "type": "string",
+        "description": "Optional. Base Mainnet RPC the job actions read (default https://mainnet.base.org)",
+        "required": false
+      },
+      "ARL_ALLOW_SPEND": {
+        "type": "string",
+        "description": "Optional. Set to true to offer ARL_OPEN_TASK, which opens and funds a job from the agent's own wallet",
+        "required": false
+      },
+      "EVM_PRIVATE_KEY": {
+        "type": "string",
+        "description": "Optional. The agent's own wallet key, used only by ARL_OPEN_TASK to sign",
+        "required": false,
+        "sensitive": true
       }
     }
+  },
+  "dependencies": {
+    "arl-agentkit": "^0.1.1",
+    "viem": "^2.56.9"
   }
 }
